@@ -1,0 +1,43 @@
+.task-card {
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: 0.8rem;
+	padding: 0.9rem;
+	border: 1px solid #e1d9ce;
+	border-radius: 0.35rem;
+	background: #fff;
+	cursor: grab;
+}
+
+.task-card:active {
+	cursor: grabbing;
+}
+
+.task-card h3 {
+	margin-bottom: 0.35rem;
+	font-size: 1rem;
+}
+
+.task-card p {
+	margin: 0;
+	color: #6c665e;
+	font-size: 0.85rem;
+	line-height: 1.45;
+}
+
+.task-card__actions {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 0.35rem;
+}
+
+.task-card button {
+	flex: 0 0 auto;
+	border: 0;
+	background: transparent;
+	color: #a33c2d;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.75rem;
+}

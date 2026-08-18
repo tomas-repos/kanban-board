@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+html {
+	font-family: 'DM Sans', sans-serif;
+	background: #f7f3ec;
+}
+
+body {
+	margin: 0;
+}
+
+button,
+input,
+textarea {
+	font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+	font-family: 'Space Grotesk', sans-serif;
+}
+/* You can add global styles to this file, and also import other style files */

@@ -1,0 +1,38 @@
+<main class="board-page">
+	<header class="board-page__header">
+		<div>
+			<p class="eyebrow">Angular practice project</p>
+			<h1>Kanban board</h1>
+			<p>Organize your work, one focused task at a time.</p>
+		</div>
+		<label class="search-field">
+			<span>Search tasks</span>
+			<input
+				type="search"
+				placeholder="Search by title or description"
+				[value]="searchTerm()"
+				(input)="updateSearch($any($event.target).value)"
+			/>
+		</label>
+	</header>
+
+	<app-task-form
+		[editingTask]="editingTask()"
+		(taskCreated)="addTask($event)"
+		(taskUpdated)="updateTask($event)"
+		(cancelled)="cancelEditing()"
+	/>
+
+	<div class="board-page__columns" cdkDropListGroup>
+		@for (column of columns; track column.id) {
+			<app-column
+				[title]="column.title"
+				[status]="column.id"
+				[tasks]="tasksForStatus(column.id)"
+				(taskDropped)="moveTask($event)"
+				(taskEdited)="editTask($event)"
+				(taskDeleted)="deleteTask($event)"
+			/>
+		}
+	</div>
+</main>

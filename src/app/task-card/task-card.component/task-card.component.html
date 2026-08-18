@@ -1,0 +1,14 @@
+<article class="task-card">
+	<div>
+		<h3>{{ task.title }}</h3>
+		<p>{{ task.description }}</p>
+	</div>
+	<div class="task-card__actions">
+		<button type="button" (click)="editRequested.emit(task)" [attr.aria-label]="'Edit ' + task.title">
+			Edit
+		</button>
+		<button type="button" (click)="deleteRequested.emit(task.id)" [attr.aria-label]="'Delete ' + task.title">
+			Delete
+		</button>
+	</div>
+</article>

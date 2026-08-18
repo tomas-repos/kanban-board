@@ -1,0 +1,25 @@
+<section class="column">
+	<header class="column__header">
+		<h2>{{ title }}</h2>
+		<span>{{ tasks.length }}</span>
+	</header>
+
+	<div
+		class="column__list"
+		cdkDropList
+		[cdkDropListData]="tasks"
+		(cdkDropListDropped)="drop($event)"
+	>
+		@for (task of tasks; track task.id) {
+			<app-task-card
+				cdkDrag
+				[cdkDragData]="task"
+				[task]="task"
+				(editRequested)="taskEdited.emit($event)"
+				(deleteRequested)="taskDeleted.emit($event)"
+			/>
+		} @empty {
+			<p class="column__empty">No tasks here yet</p>
+		}
+	</div>
+</section>

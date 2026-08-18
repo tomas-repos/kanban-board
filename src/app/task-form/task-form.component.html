@@ -1,0 +1,32 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="task-form__heading">
+    <div>
+      <p class="eyebrow">{{ editingTask ? 'Edit task' : 'New task' }}</p>
+      <h2>{{ editingTask ? 'Refine the work' : 'Add something to do' }}</h2>
+    </div>
+    <span aria-hidden="true">+</span>
+  </div>
+
+  <label>
+    Title
+    <input formControlName="title" placeholder="e.g. Prepare interview notes" />
+  </label>
+  @if (form.controls.title.invalid && form.controls.title.touched) {
+    <p class="field-error">Enter a title with 80 characters or fewer.</p>
+  }
+
+  <label>
+    Description
+    <textarea formControlName="description" rows="3" placeholder="What does done look like?"></textarea>
+  </label>
+  @if (form.controls.description.invalid && form.controls.description.touched) {
+    <p class="field-error">Use 240 characters or fewer.</p>
+  }
+
+  <div class="task-form__actions">
+    <button type="submit">{{ editingTask ? 'Save changes' : 'Add task' }}</button>
+    @if (editingTask) {
+      <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+    }
+  </div>
+</form>
